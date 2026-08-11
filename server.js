@@ -45,6 +45,11 @@ app.post('/api/contact', async (req, res) => {
   }
 });
 
-app.listen(process.env.PORT, () => {
-  console.log(`Backend running on http://localhost:${process.env.PORT}`);
-});
+// Only run a local server when NOT on Vercel
+if (!process.env.VERCEL) {
+  app.listen(process.env.PORT || 5000, () => {
+    console.log(`Backend running on http://localhost:${process.env.PORT || 5000}`);
+  });
+}
+
+export default app;
